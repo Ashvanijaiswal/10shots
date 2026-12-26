@@ -29,9 +29,17 @@ def serve_home():
     return {"message": "10Shots API is running. Add static/index.html to see the UI."}
 
 
+from app.referee import ask_referee, generate_secret_word
+from app.words import pick_secret_word
+
+
 @app.post("/api/start", response_model=StartGameResponse)
 def start_game(payload: StartGameRequest):
-    secret = pick_secret_word(payload.category)
+    try:
+        secret = generate_secret_word(payload.category)
+    except Exception:
+        secret = pick_secret_word(payload.category)
+
     session = create_session(
         secret_word=secret,
         category=payload.category,
