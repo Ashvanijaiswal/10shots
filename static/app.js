@@ -1,10 +1,12 @@
 let sessionId = null;
 let selectedCategory = "all";
 let maxQuestions = 10;
+let selectedShots = 10;
 
 const startScreen = document.getElementById("start-screen");
 const gameScreen = document.getElementById("game-screen");
-const catButtons = document.querySelectorAll(".cat-btn");
+const catButtons = document.querySelectorAll(".cat-btn[data-category]");
+const shotButtons = document.querySelectorAll(".shot-btn[data-shots]");
 const startBtn = document.getElementById("start-btn");
 const categoryBadge = document.getElementById("category-badge");
 const shotsText = document.getElementById("shots-text");
@@ -24,6 +26,14 @@ catButtons.forEach((btn) => {
     catButtons.forEach((b) => b.classList.remove("active"));
     btn.classList.add("active");
     selectedCategory = btn.dataset.category;
+  });
+});
+
+shotButtons.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    shotButtons.forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    selectedShots = Number(btn.dataset.shots);
   });
 });
 
@@ -59,7 +69,10 @@ async function startGame() {
     const res = await fetch("/api/start", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ category: selectedCategory }),
+      body: JSON.stringify({
+        category: selectedCategory,
+        max_questions: selectedShots,
+      }),
     });
     const data = await res.json();
 

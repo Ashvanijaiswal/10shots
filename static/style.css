@@ -111,6 +111,45 @@ body {
   font-weight: 600;
 }
 
+.section-label {
+  margin-top: 22px;
+  margin-bottom: 16px;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.shots-options {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.shot-btn {
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.shot-btn:hover {
+  box-shadow: 0 1px 3px rgba(60, 64, 67, 0.15);
+  border-color: #c6c9ce;
+}
+
+.shot-btn.active {
+  background: #e8f0fe;
+  border-color: var(--blue);
+  color: #1967d2;
+  font-weight: 600;
+}
+
 .primary-btn {
   background: var(--blue);
   color: #fff;
