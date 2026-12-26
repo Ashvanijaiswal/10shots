@@ -1,6 +1,6 @@
 import uuid
 from dataclasses import dataclass, field
-from app.config import MAX_QUESTIONS
+from app.config import DEFAULT_MAX_QUESTIONS
 from app.models import Category
 
 
@@ -9,7 +9,7 @@ class GameSession:
     session_id: str
     secret_word: str
     category: Category
-    max_questions: int = MAX_QUESTIONS
+    max_questions: int = DEFAULT_MAX_QUESTIONS
     questions_used: int = 0
     history: list[dict] = field(default_factory=list)
     game_over: bool = False
@@ -22,7 +22,7 @@ _sessions: dict[str, GameSession] = {}
 def create_session(
     secret_word: str,
     category: Category,
-    max_questions: int = MAX_QUESTIONS,
+    max_questions: int = DEFAULT_MAX_QUESTIONS,
 ) -> GameSession:
     session_id = str(uuid.uuid4())
     session = GameSession(
