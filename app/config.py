@@ -7,7 +7,8 @@ GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 if not GEMINI_API_KEY:
     raise RuntimeError("GEMINI_API_KEY is not set. Add it to your .env file.")
 
-MAX_QUESTIONS = 10
+DEFAULT_MAX_QUESTIONS = 10
+ALLOWED_MAX_QUESTIONS = [10, 12, 15, 20]
 
 MODELS = [
     "gemini-3.5-flash-lite",

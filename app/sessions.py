@@ -19,12 +19,17 @@ class GameSession:
 _sessions: dict[str, GameSession] = {}
 
 
-def create_session(secret_word: str, category: Category) -> GameSession:
+def create_session(
+    secret_word: str,
+    category: Category,
+    max_questions: int = MAX_QUESTIONS,
+) -> GameSession:
     session_id = str(uuid.uuid4())
     session = GameSession(
         session_id=session_id,
         secret_word=secret_word,
         category=category,
+        max_questions=max_questions,
     )
     _sessions[session_id] = session
     return session

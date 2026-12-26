@@ -32,7 +32,11 @@ def serve_home():
 @app.post("/api/start", response_model=StartGameResponse)
 def start_game(payload: StartGameRequest):
     secret = pick_secret_word(payload.category)
-    session = create_session(secret_word=secret, category=payload.category)
+    session = create_session(
+        secret_word=secret,
+        category=payload.category,
+        max_questions=payload.max_questions,
+    )
     return StartGameResponse(
         session_id=session.session_id,
         category=session.category,

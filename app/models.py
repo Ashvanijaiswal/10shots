@@ -16,8 +16,12 @@ class RefereeResponse(BaseModel):
     )
 
 
+MaxQuestions = Literal[10, 12, 15, 20]
+
+
 class StartGameRequest(BaseModel):
     category: Category = "all"
+    max_questions: MaxQuestions = 10
 
 
 class StartGameResponse(BaseModel):
